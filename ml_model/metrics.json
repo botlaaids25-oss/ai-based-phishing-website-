@@ -1,0 +1,31 @@
+{
+  "accuracy": 0.9834254143646409,
+  "precision": 0.985,
+  "recall": 0.985,
+  "f1": 0.985,
+  "confusion_matrix": [
+    [
+      477,
+      9
+    ],
+    [
+      9,
+      591
+    ]
+  ],
+  "train_rows": 4340,
+  "test_rows": 1086,
+  "synthetic_dataset": true,
+  "importances": {
+    "https": 0.15767612986536278,
+    "num_keywords": 0.09258358553553331,
+    "url_length": 0.08617021467203595,
+    "num_subdomains": 0.08614503029168873,
+    "path_length": 0.07217258216172608,
+    "digit_ratio": 0.06735231641669415,
+    "num_digits": 0.06692265334549871,
+    "num_hyphens": 0.06142228846336366,
+    "num_dots": 0.05469745383651339,
+    "host_length": 0.04168360685195565
+  }
+}

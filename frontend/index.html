@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhishShield AI</title><link rel="stylesheet" href="style.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header><div class="brand"><svg class="logo"><use href="#shield"/></svg><b>PhishShield AI</b></div>
+<nav id="tabs"><button data-t="scanner" class="on">URL Scanner</button><button data-t="browser">Browser Protection</button><button data-t="analytics">Analytics</button><button data-t="history">Scan History</button><button data-t="model">Model Performance</button><button data-t="about">About Project</button></nav></header>
+<main>
+<section class="hero"><h1>Your Digital World, Protected by AI.</h1><p>Intelligent phishing detection and real-time browser protection.</p>
+<div class="stats"><div><b id="s-total">0</b>URLs scanned</div><div><b id="s-phish" class="red">0</b>Phishing detected</div><div><b id="s-legit" class="green">0</b>Legitimate verified</div><div><b id="s-acc">–</b>Model accuracy</div></div></section>
+<div id="synth" class="banner" hidden></div>
+
+<section id="scanner" class="tab on"><div class="card">
+<div class="row"><input id="url" placeholder="Paste a URL, e.g. https://example.com" autocomplete="off"><button id="scan" class="primary">Scan URL</button><button id="clear">Clear</button></div>
+<div class="demos">Quick demos (never visited, only analysed): <button class="demo" data-u="https://www.wikipedia.org/">Known site</button><button class="demo" data-u="http://192.168.4.7/secure-login/paypal-verify.php?id=9x8">IP + keywords</button><button class="demo" data-u="http://paypal.com@x7k2.top/login">@ symbol</button><button class="demo" data-u="http://bit.ly/3xYz9Q">Shortener</button></div>
+<div id="result"></div></div></section>
+
+<section id="browser" class="tab"><div class="card"><h2>Edge Browser Protection</h2>
+<p>The extension scans the page you are on and checks links you click, using this same model. Backend: <b id="be">checking…</b></p>
+<div class="grid3"><div class="mini"><b id="x-total">0</b>Extension scans</div><div class="mini"><b class="red" id="x-ph">0</b>Phishing blocked/flagged</div><div class="mini"><b class="green" id="x-lg">0</b>Legitimate</div></div>
+<p class="muted">Install: open <code>edge://extensions</code> → turn on Developer mode → Load unpacked → choose the <code>edge_extension</code> folder. Keep this backend running.</p></div></section>
+
+<section id="analytics" class="tab"><div class="card"><h2>Phishing vs Legitimate</h2><div class="donutwrap"><div id="donut"></div><div id="legend"></div></div></div>
+<div class="card"><h2>Daily scanning (last 7 days)</h2><div id="daily" class="bars"></div></div>
+<div class="card"><h2>Scan source</h2><div id="src"></div><p>Detection percentage: <b id="rate">0%</b> of scans flagged as phishing</p></div></section>
+
+<section id="history" class="tab"><div class="card"><div class="row"><input id="q" placeholder="Search history"><select id="f"><option value="all">All</option><option value="phishing">Phishing</option><option value="legitimate">Legitimate</option></select><button id="wipe" class="danger">Clear history</button></div>
+<div class="tablewrap"><table><thead><tr><th>URL</th><th>Time</th><th>Prediction</th><th>Risk</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div></div></section>
+
+<section id="model" class="tab"><div class="card" id="mbox">Loading…</div></section>
+
+<section id="about" class="tab"><div class="card"><h2>About</h2><p>PhishShield AI classifies URLs with a Random Forest (scikit-learn) trained on URL-based features: length, dots, hyphens, special characters, IP address, HTTPS, subdomains, suspicious keywords, shorteners, “@”, and path/domain traits. The website and the Edge extension call the same Flask API and the same saved model.</p>
+<p>It analyses the URL text only; it never opens the page. A “legitimate” result means the URL passed the model’s checks, not that the site is guaranteed safe. Stored history keeps only scheme, host and path (no query strings, cookies or credentials).</p></div></section>
+</main><script src="app.js"></script></body></html>
